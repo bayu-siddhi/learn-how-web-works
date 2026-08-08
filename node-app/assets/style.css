@@ -1,0 +1,69 @@
+/* How Web Works — Shared Stylesheet (dipakai semua halaman node-app/) */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Body sekaligus pembungkus halaman (sama seperti php-app): kolom konten
+   dibatasi max-width 1025px, di tengah layar, dengan padding 20px.
+   Div pembungkus .container tidak perlu aturan lebar sendiri. */
+body { font-family: 'Segoe UI', Tahoma, sans-serif; max-width: 1025px; margin: 0 auto; padding: 20px; background: #f0f4f8; line-height: 1.6; }
+
+/* Header (gradasi hijau — tema Node.js) */
+header { background: linear-gradient(135deg, #0f9d58, #0b8043); color: white; padding: 30px 20px; text-align: center; border-radius: 12px; margin-bottom: 20px; }
+header h1 { font-size: 2em; margin-bottom: 8px; }
+
+/* Navigasi (struktur & bentuk sama dengan php-app; beda warna tema) */
+nav { background: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+nav ul { list-style: none; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+nav a { text-decoration: none; color: #0f9d58; font-weight: 600; padding: 8px 16px; border-radius: 6px; font-size: 0.95em; transition: background 0.2s; }
+nav a:hover, nav a.active { background: #e6f4ea; }
+
+/* Tombol pindah stack: tombol terpisah di luar menu materi */
+.stack-switch { text-align: center; margin: 0 0 20px; }
+.stack-switch .btn { display: inline-block; text-decoration: none; }
+
+/* Kartu / kotak konten */
+.card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+.card h2 { color: #0f9d58; margin-bottom: 12px; font-size: 1.4em; }
+
+.badge { background: #e6f4ea; color: #0f9d58; padding: 4px 10px; border-radius: 15px; font-weight: bold; font-size: 0.85em; }
+
+/* Kotak diagram */
+.diagram { background: #1e1e2e; color: #a6e3a1; padding: 18px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; margin: 15px 0; overflow-x: auto; white-space: pre; }
+
+/* Kotak penjelasan (learn-box) */
+.learn-box { background: #e6f4ea; border-left: 4px solid #0f9d58; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 15px 0; }
+.learn-box h4 { color: #0f9d58; margin-bottom: 6px; }
+.learn-box p { color: #0f9d58; font-size: 0.95em; }
+
+/* Simulasi langkah-langkah (halaman Home) */
+.steps-container { margin: 20px 0; }
+.step { display: flex; align-items: flex-start; gap: 15px; padding: 12px 15px; margin: 8px 0; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #ddd; opacity: 0.35; transition: all 0.4s ease; }
+.step.active { opacity: 1; border-left-color: #0f9d58; background: #e6f4ea; }
+.step-number { background: #0f9d58; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; flex-shrink: 0; }
+
+/* Tombol */
+.btn { background: #0f9d58; color: white; border: none; padding: 10px 22px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: 600; }
+.btn:hover { background: #0b8043; }
+.btn:disabled { background: #ccc; cursor: not-allowed; }
+.btn-secondary { background: #5f6368; color: white; border: none; padding: 10px 22px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: 600; }
+.btn-row { display: flex; gap: 10px; margin-top: 15px; }
+
+/* Form (halaman SSR add-product) */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+.form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+.form-group textarea { height: 90px; }
+
+/* Pesan sukses / error (halaman SSR add-product) */
+.alert-success { background: #d4edda; color: #155724; padding: 12px 18px; border-radius: 6px; margin-bottom: 20px; }
+.alert-error { background: #f8d7da; color: #721c24; padding: 12px 18px; border-radius: 6px; margin-bottom: 20px; }
+
+/* Kartu produk (SSR & CSR) */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; margin-top: 15px; }
+.product-card { border: 1px solid #e0e0e0; padding: 18px; border-radius: 8px; background: #fff; margin-bottom: 15px; }
+.product-card h3 { color: #0f9d58; margin-bottom: 6px; }
+.product-price { font-weight: bold; color: #2e7d32; font-size: 1.15em; margin-bottom: 8px; }
+.product-desc { color: #666; font-size: 0.9em; margin: 8px 0; }
+.product-stock { font-size: 0.8em; color: #888; }
+
+.footer { text-align: center; padding: 25px; color: #666; font-size: 0.88em; }

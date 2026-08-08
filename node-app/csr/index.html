@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js CSR - Client-Side Rendering</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <header>
+        <h1>Node.js Client-Side Rendering (CSR)</h1>
+        <p>Server hanya berfungsi sebagai penyedia API (JSON), sedangkan UI dirakit oleh JavaScript di Browser</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="/">Home (Info)</a></li>
+            <li><a href="/ssr/products">1. SSR</a></li>
+            <li><a href="/ssr/add-product">2. Form POST</a></li>
+            <li><a href="/csr/" class="active">3. CSR (API)</a></li>
+            <li><a href="/api/products">4. API (JSON)</a></li>
+            <li><a href="/hybrid/">5. Hybrid</a></li>
+        </ul>
+    </nav>
+
+    <div class="stack-switch">
+        <a href="http://localhost:8000" class="btn btn-secondary">← Ke PHP Stack</a>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Prinsip Kerja Client-Side Rendering (CSR)</h2>
+            <span class="badge">Pola: CSR (Vanilla JS + REST API)</span>
+            <p>Pada CSR, server tidak merender HTML produk. Server hanya mengirimkan file statis (<code>index.html</code> + <code>app.js</code>). Di browser, JavaScript memanggil API untuk mengambil data mentah JSON, lalu merender DOM secara dinamis.</p>
+
+            <div class="diagram">Browser                 Server Node.js (products)  Database (SQLite)
+   │                         │                           │
+   │── GET /csr/ ─>│                           │
+   │<── HTML + JavaScript ───│                           │
+   │                         │                           │
+   │ (JS Jalankan fetch API) │                           │
+   │── GET /api/products ─>│                           │
+   │                         │── SELECT * FROM products ─>│
+   │                         │<── Array Data Produk ─────│
+   │<── Data JSON Mentah ────│                           │
+   ▼                         ▼                           ▼
+(JavaScript di Browser Merender Kartu Produk ke Halaman)</div>
+
+            <div class="learn-box">
+                <h4>Penjelasan untuk Project Manager</h4>
+                <p>Memisahkan Backend (API) dan Frontend (CSR) membuat sistem lebih modular. API ini bisa digunakan tidak hanya oleh website ini, melainkan juga oleh Aplikasi Mobile (Android/iOS) secara bersamaan.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Contoh Data JSON dari API (GET /api/products)</h2>
+            <div class="code-box">[
+  {
+    "id": 1,
+    "name": "Laptop ASUS VivoBook",
+    "price": 8500000,
+    "description": "Laptop ringan...",
+    "stock": 15
+  }
+]</div>
+        </div>
+
+        <div class="card">
+            <h2>Daftar Produk (Dirender oleh JavaScript / CSR)</h2>
+            <button class="btn" onclick="loadProducts()">Reload Data via Fetch API</button>
+            <div id="products-container" style="margin-top: 15px;">
+                <p style="color: #666;">Sedang memanggil API...</p>
+            </div>
+        </div>
+
+        <div class="footer">How Web Works — Node.js Stack</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
